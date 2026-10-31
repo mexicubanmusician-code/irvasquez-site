@@ -80,6 +80,10 @@ p{margin:0}
 @media (max-width:760px){.split{grid-template-columns:1fr}}
 .soon-box{display:flex;flex-direction:column;gap:.9rem;align-items:flex-start;border-left:1px solid var(--rule);padding-left:clamp(1rem,3vw,2rem)}.soon-box .soon-tag{font-family:var(--tag);font-weight:600;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--obsidian);background:var(--label);padding:.35rem .6rem}
 @media (max-width:760px){.soon-box{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:1.4rem}}
+.plaque .btn{text-shadow:none}
+.series{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem;text-decoration:none}
+.series img{width:100%;aspect-ratio:2/3;object-fit:contain;background:var(--obsidian);border:1px solid var(--rule);display:block;transition:transform .3s ease}
+.series:hover img{transform:translateY(-2px)}
 form{display:flex;flex-direction:column;gap:.9rem;border-left:1px solid var(--rule);padding-left:clamp(1rem,3vw,2rem)}
 @media (max-width:760px){form{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:1.4rem}}
 label{font-family:var(--tag);text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;color:var(--ink-dim);display:flex;flex-direction:column;gap:.4rem}
@@ -131,7 +135,7 @@ body.walking .caption{opacity:1}
       <img class="wordmark" src="img/logo.png" alt="SITCH Saga">
       <p class="hero-line">You are willing to kill to survive.<br>But are you willing to die for salvation?</p>
       <div class="actions">
-        <a class="btn" href="#free">The free story</a>
+        <a class="btn" href="#free">Free stories</a>
         <a class="btn ghost" href="#books">Meet the books</a>
       </div>
     </div>
@@ -177,16 +181,16 @@ body.walking .caption{opacity:1}
   <section class="stop" id="free">
     <div class="plaque split">
       <div class="stack measure">
-        <span class="eyebrow">Free story · Legend of the Shadows</span>
-        <h2>When the Wind Calls</h2>
-        <p>Voronezh, Russia. Five thousand dead and no one knows who killed them. Leroy says it was an Und Das, an angel chained until the end of days, released before its time. Mitch thinks he is making it up.</p>
-        <p class="dim">Then the trees start to creak.</p>
+        <span class="eyebrow">Free stories · A SITCH Universe</span>
+        <h2>Legends of the Shadows</h2>
+        <p>Ten free stories from the world of SITCH, featuring Leroy, the Shadows and the people caught up in the war.</p>
+        <a class="series" href="fb.html" aria-label="See all ten Legends of the Shadows stories"><img src="img/stories/where-monsters-play.jpg" alt="" loading="lazy"><img src="img/stories/the-battle-of-kazan.jpg" alt="" loading="lazy"><img src="img/stories/when-the-wind-calls.jpg" alt="" loading="lazy"><img src="img/stories/the-spiels-of-lies-and-spies.jpg" alt="" loading="lazy"><img src="img/stories/august-the-13th.jpg" alt="" loading="lazy"><img src="img/stories/a-fathers-love.jpg" alt="" loading="lazy"><img src="img/stories/the-price-of-pride.jpg" alt="" loading="lazy"><img src="img/stories/trial-by-fire.jpg" alt="" loading="lazy"><img src="img/stories/the-aftermath.jpg" alt="" loading="lazy"><img src="img/stories/the-love-we-hate.jpg" alt="" loading="lazy"></a>
+        <div class="actions" style="justify-content:flex-start"><a class="btn" href="fb.html">Unlock all ten stories</a></div>
       </div>
       <form id="signup" data-ml novalidate>
         <label for="email">Email<input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
         <button class="btn" type="submit">Join the reader list</button>
         <p class="note">Be the first to hear when the new editions are out. No spam, and you can unsubscribe anytime.</p>
-        <p class="note">Want to read now? <a href="fb.html" style="color:var(--label)">Unlock all ten free stories</a>.</p>
         <p class="ok" role="status" data-ml-msg></p>
       </form>
     </div>
