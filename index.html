@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SITCH Saga | I.R. Vasquez</title>
+<meta name="description" content="The SITCH Saga by I.R. Vasquez: Christian military sci-fi. America at war, a nation split in two, and a legend no one can kill.">
+<link href="images/favicon.png" rel="shortcut icon" type="image/x-icon">
+<link href="images/webclip.png" rel="apple-touch-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Chakra+Petch:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}
+
+/* Layout: the Hall of Light is a fixed stage that "walks" frame to frame as you scroll;
+   the website floats over it as obsidian plaques, like the helmets on the covers. Single committed look. */
+:root{
+  --lumite:#f6ecd6;       /* the hall's light, used for page ground */
+  --obsidian:#0d0c0b;     /* plaque surface, matches the black covers */
+  --obsidian-glass:rgba(13,12,11,.42);
+  --ink:#efe6d2;          /* text on obsidian */
+  --ink-dim:#ece2cc;
+  --bronze:#c99a55;       /* tree bronze, the one accent */
+  --bronze-deep:#8a6532;
+  --rule:rgba(201,154,85,.35);
+  --label:#f3cf8f;       /* bright bronze for small labels over the light */
+  --display:"Marcellus","Trajan Pro","Palatino Linotype",Georgia,serif;
+  --body:"Source Serif 4","Iowan Old Style",Georgia,serif;
+  --tag:"Chakra Petch","Bahnschrift","Arial Narrow",system-ui,sans-serif;
+  color-scheme:light;
+}
+html{scroll-behavior:smooth}
+body{background:var(--lumite);color:var(--ink);font-family:var(--body);font-size:1.06rem;line-height:1.6}
+
+/* ---------- the Hall (fixed stage) ---------- */
+.hall{position:fixed;inset:0;overflow:hidden;z-index:0;background:var(--lumite)}
+.frame{position:absolute;inset:-2%;background-size:cover;background-position:center;opacity:0;will-change:opacity,transform}
+.frame[data-i="1"]{opacity:1}
+.flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fffdf6 0%,rgba(255,250,235,.85) 35%,rgba(255,250,235,0) 75%);opacity:0;pointer-events:none}
+.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,11,.10),rgba(13,12,11,0) 30%,rgba(13,12,11,0) 70%,rgba(13,12,11,.18));pointer-events:none;transition:opacity .6s}
+
+/* ---------- the website (overlay) ---------- */
+.site{position:relative;z-index:1;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));transition:opacity .6s ease,visibility .6s}
+body.walking .site{opacity:0;visibility:hidden}
+body.walking .veil{opacity:0}
+.stop{display:flex;align-items:center;justify-content:center;padding-block:clamp(1.5rem,5vh,3.5rem)}
+.stop.hero{min-height:70vh}
+.plaque{background:var(--obsidian-glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.7),0 0 22px rgba(0,0,0,.45);border:1px solid var(--rule);max-width:62rem;width:100%;padding:clamp(1.5rem,4vw,3.25rem);box-shadow:0 30px 80px -30px rgba(60,40,10,.55)}
+.eyebrow{font-family:var(--tag);text-transform:uppercase;letter-spacing:.22em;font-size:.8rem;color:var(--label);font-weight:600}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;color:var(--ink);margin:0}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.15}
+h3{font-size:1.45rem}
+p{margin:0}
+.stack{display:flex;flex-direction:column;gap:1.1rem}
+.measure{max-width:38rem}
+.dim{color:var(--ink-dim)}
+
+/* hero */
+.hero{text-align:center;align-items:center}
+.hero .plaque{max-width:46rem;display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+.wordmark{width:min(15rem,62vw)}
+.hero-line{font-family:var(--display);font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.3;text-wrap:balance}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
+.btn{font-family:var(--tag);text-transform:uppercase;letter-spacing:.16em;font-size:.85rem;font-weight:600;padding:.9rem 1.4rem;border:1px solid var(--bronze);color:var(--obsidian);background:var(--bronze);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:.6rem}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--obsidian)}
+.btn:focus-visible,.walk:focus-visible,input:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+
+/* books */
+.books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,3vw,2rem);margin-top:.6rem}
+.book{display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.book img{width:100%;aspect-ratio:1863/2576;object-fit:cover;border:1px solid var(--rule);background:var(--obsidian)}
+.book .num{font-family:var(--tag);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--label)}
+.book h3{font-size:1.25rem}
+.book a{display:block}.book .soon-tag{align-self:flex-start;font-family:var(--tag);font-weight:600;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--obsidian);background:var(--label);padding:.3rem .55rem}.book p{font-size:.97rem;color:var(--ink-dim)}
+@media (max-width:760px){.books{grid-template-columns:1fr}.book{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;align-items:start}.book .txt{display:flex;flex-direction:column;gap:.4rem}}
+
+/* free story */
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
+@media (max-width:760px){.split{grid-template-columns:1fr}}
+.soon-box{display:flex;flex-direction:column;gap:.9rem;align-items:flex-start;border-left:1px solid var(--rule);padding-left:clamp(1rem,3vw,2rem)}.soon-box .soon-tag{font-family:var(--tag);font-weight:600;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--obsidian);background:var(--label);padding:.35rem .6rem}
+@media (max-width:760px){.soon-box{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:1.4rem}}
+form{display:flex;flex-direction:column;gap:.9rem;border-left:1px solid var(--rule);padding-left:clamp(1rem,3vw,2rem)}
+@media (max-width:760px){form{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:1.4rem}}
+label{font-family:var(--tag);text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;color:var(--ink-dim);display:flex;flex-direction:column;gap:.4rem}
+input{font:inherit;font-size:1rem;letter-spacing:0;text-transform:none;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink-dim);padding:.55rem 0}
+input::placeholder{color:#d6cab0;opacity:1}
+.note{font-size:.92rem;color:var(--ink-dim)}
+.ok{font-size:.95rem;color:var(--label);min-height:1.5em}
+
+/* hall wings */
+.wings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2rem);margin-top:.4rem}
+@media (max-width:760px){.wings{grid-template-columns:1fr}}
+.wing{border-top:1px solid var(--rule);padding-top:1rem;display:flex;flex-direction:column;gap:.5rem}
+.wing .tagline{font-family:var(--tag);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--label)}
+blockquote{margin:0;font-family:var(--display);font-size:1.3rem;line-height:1.4;color:var(--ink);border-left:2px solid var(--label);padding-left:1rem}
+
+footer{position:relative;z-index:1;padding-block:3rem 6rem;text-align:center;font-family:var(--tag);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze-deep);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body.walking footer{opacity:0}
+
+/* walk toggle + caption */
+.walk{position:fixed;z-index:5;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));font-family:var(--tag);text-transform:uppercase;letter-spacing:.16em;font-size:.8rem;font-weight:600;padding:.8rem 1.1rem;background:var(--obsidian-glass);color:var(--ink);border:1px solid var(--bronze);cursor:pointer;display:inline-flex;gap:.55rem;align-items:center}
+.walk svg{width:16px;height:16px}
+.caption{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(5.2rem + env(safe-area-inset-bottom,0px));width:min(34rem,calc(100% - 32px));text-align:center;color:#3b2a12;opacity:0;transition:opacity .5s;pointer-events:none}
+body.walking .caption{opacity:1}
+.caption .c-title{font-family:var(--display);font-size:clamp(1.3rem,3vw,1.8rem);letter-spacing:.06em;text-transform:uppercase;color:#5a3f17}
+.caption .c-line{font-family:var(--display);font-size:clamp(1.4rem,3.2vw,2rem);line-height:1.3;color:#3d2a10;text-wrap:pretty;transition:opacity .4s}
+.caption .c-wrap{background:rgba(250,243,226,.78);padding:1.1rem 1.5rem;border:1px solid rgba(138,101,50,.35)}
+.preview-tag{position:fixed;z-index:5;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));font-family:var(--tag);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);background:var(--obsidian-glass);padding:.45rem .7rem;border:1px solid var(--rule)}
+@media (max-width:520px){.preview-tag{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame{transform:none!important}.flash{display:none}}
+</style>
+</head>
+<body>
+
+<div class="hall" aria-hidden="true">
+  <div class="frame" data-i="1" style="background-image:url(img/hall1.jpg)"></div>
+  <div class="frame" data-i="2" style="background-image:url(img/hall2.jpg)"></div>
+  <div class="frame" data-i="3" style="background-image:url(img/hall3.jpg)"></div>
+  <div class="frame" data-i="4" style="background-image:url(img/hall4.jpg)"></div>
+  <div class="frame" data-i="5" style="background-image:url(img/hall5.jpg)"></div>
+  <div class="frame" data-i="6" style="background-image:url(img/hall6.jpg)"></div>
+  <div class="flash"></div>
+  <div class="veil"></div>
+</div>
+
+<main class="site" id="site">
+  <section class="stop hero" id="top">
+    <div class="plaque">
+      <span class="eyebrow">Christian military sci-fi</span>
+      <img class="wordmark" src="img/logo.png" alt="SITCH Saga">
+      <p class="hero-line">You are willing to kill to survive.<br>But are you willing to die for salvation?</p>
+      <div class="actions">
+        <a class="btn" href="#free">The free story</a>
+        <a class="btn ghost" href="#books">Meet the books</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stop" id="books">
+    <div class="plaque stack">
+      <span class="eyebrow">The SITCH Saga</span>
+      <h2>A war-torn America. A legend no one can kill.</h2>
+      <div class="books">
+        <article class="book">
+          <a href="gits.html"><img src="img/book1.jpg" alt="SITCH: Ghost in the Shadow cover"></a>
+          <div class="txt">
+            <span class="num">Book One</span>
+            <span class="soon-tag">Coming soon</span>
+            <h3><a href="gits.html" style="color:inherit;text-decoration:none">Ghost in the Shadow</a></h3>
+            <p>A world at war. A legend no one can find. And an old man who knows the truth.</p>
+          </div>
+        </article>
+        <article class="book">
+          <a href="cos.html"><img src="img/book2.jpg" alt="SITCH: Conflict of Souls cover"></a>
+          <div class="txt">
+            <span class="num">Book Two</span>
+            <span class="soon-tag">Coming soon</span>
+            <h3><a href="cos.html" style="color:inherit;text-decoration:none">Conflict of Souls</a></h3>
+            <p>America is at war once more. But sometimes it is the inner battles that bring the most pain…</p>
+          </div>
+        </article>
+        <article class="book">
+          <a href="tpr.html"><img src="img/book3.jpg" alt="SITCH: The Phantom's Reclamation cover"></a>
+          <div class="txt">
+            <span class="num">Book Three</span>
+            <span class="soon-tag">Coming soon</span>
+            <h3><a href="tpr.html" style="color:inherit;text-decoration:none">The Phantom’s Reclamation</a></h3>
+            <p>A man marked by betrayal is drawn back into a war he thought he had escaped.</p>
+          </div>
+        </article>
+      </div>
+      <p class="note">All three books are being re-released in new editions. Coming soon in paperback, hardcover, ebook and audiobook.</p>
+    </div>
+  </section>
+
+  <section class="stop" id="free">
+    <div class="plaque split">
+      <div class="stack measure">
+        <span class="eyebrow">Free story · Legend of the Shadows</span>
+        <h2>When the Wind Calls</h2>
+        <p>Voronezh, Russia. Five thousand dead and no one knows who killed them. Leroy says it was an Und Das, an angel chained until the end of days, released before its time. Mitch thinks he is making it up.</p>
+        <p class="dim">Then the trees start to creak.</p>
+      </div>
+      <form id="signup" data-ml novalidate>
+        <label for="email">Email<input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <button class="btn" type="submit">Join the reader list</button>
+        <p class="note">Be the first to hear when the new editions are out. No spam, and you can unsubscribe anytime.</p>
+        <p class="note">Want to read now? <a href="fb.html" style="color:var(--label)">Unlock all ten free stories</a>.</p>
+        <p class="ok" role="status" data-ml-msg></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="stop" id="author">
+    <div class="plaque stack measure" style="max-width:44rem">
+      <span class="eyebrow">The author</span>
+      <h2>I.R. Vasquez</h2>
+      <p>Preacher, musician, woodworker and IT technician. By day he fixes computers and servers, and installs, cables and decommissions them in data centers. He carried the story of SITCH for ten years before writing it down, and the saga now runs to three books, with prequels and spin-offs on the way.</p>
+    </div>
+  </section>
+</main>
+<footer>© I.R. Vasquez · The SITCH Saga</footer>
+
+<div class="caption" aria-live="polite"><div class="c-wrap"><div class="c-line" id="cl">We fight in the shadows our whole lives.</div></div></div>
+<button class="walk" id="walk" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8s2.6-5 7-5 7 5 7 5-2.6 5-7 5-7-5-7-5z"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg><span id="walkLabel">Walk the Hall</span></button>
+
+<script>
+(()=>{
+  const frames=[...document.querySelectorAll('.frame')], flash=document.querySelector('.flash');
+  const caps=[
+    'We fight in the shadows our whole lives.',
+    'Here, the light never dims.',
+    'On every branch, a silver owl.',
+    'On every owl, a name.',
+    'The light holds them.',
+    'Forever in the light.'
+  ];
+  const cl=document.getElementById('cl');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let last=-1;
+  function render(){
+    const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+    const p=Math.min(1,Math.max(0,scrollY/max));
+    const f=p*(frames.length-1);              // 0..5
+    const i=Math.floor(f), t=f-i;
+    frames.forEach((el,k)=>{
+      let o=k===i?1:(k===i+1?t:0);
+      if(k===i && i<frames.length-1) o=1;    // lower frame stays solid, next fades over it
+      el.style.opacity=k<=i+1?o:0;
+      el.style.zIndex=k;
+      if(!reduce){
+        // frames 1-4 pull back (scale down), frames 5-6 move toward the owl (scale up)
+        const local=k===i?t:(k===i+1?t-1:0);
+        const s=k<4?1.10-0.06*(local+1)/2:1.0+0.06*(local+1)/2;
+        el.style.transform='scale('+s.toFixed(4)+')';
+      }
+    });
+    // a flash of light as the camera turns toward one owl (between frames 4 and 5)
+    const d=Math.abs(f-3.5); flash.style.opacity=reduce?0:Math.max(0,1-d*4).toFixed(3);
+    const n=Math.min(frames.length-1,Math.round(f));
+    if(n!==last){last=n; cl.textContent=caps[n];}
+  }
+  addEventListener('scroll',()=>requestAnimationFrame(render),{passive:true});
+  addEventListener('resize',render); render();
+
+  // hide / show the website so the Hall can be walked on its own
+  const walkBtn=document.getElementById('walk'), lbl=document.getElementById('walkLabel');
+  function setWalk(on){
+    document.body.classList.toggle('walking',on);
+    walkBtn.setAttribute('aria-pressed',on);
+    lbl.textContent=on?'Show the site':'Walk the Hall';
+  }
+  walkBtn.addEventListener('click',()=>setWalk(!document.body.classList.contains('walking')));
+  document.querySelectorAll('[data-walk]').forEach(b=>b.addEventListener('click',()=>{setWalk(true);scrollTo({top:0,behavior:reduce?'auto':'smooth'});}));
+
+
+})();
+</script>
+
+<script src="js/signup.js"></script>
+</body></html>
