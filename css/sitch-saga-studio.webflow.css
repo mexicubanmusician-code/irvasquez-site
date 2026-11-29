@@ -1536,6 +1536,7 @@ img {
 }
 
 @media screen and (max-width: 479px) {
+  .sequence-container.sc1 { width: 100%; }
   .nav {
     display: none;
   }
