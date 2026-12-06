@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Which Part of the Shadow Are You? | SITCH Saga</title>
+<meta name="description" content="Five parts. One Shadow. Take the quiz and find your part in the Sitch Saga.">
+<link rel="canonical" href="https://irvasquez.com/quiz.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Chakra+Petch:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fdf6e0;--paper:#fdfaf2;--ink:#2b2118;--bronze:#c99a55;--bronze-deep:#8a6532;--label:#8a6532}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;line-height:1.55}
+header.site{padding:14px 20px;border-bottom:2px solid var(--bronze);background:var(--paper)}
+header.site a{font-family:Marcellus,serif;font-size:1.3rem;color:var(--ink);text-decoration:none;letter-spacing:.04em}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.kicker{font-family:"Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:.8rem;color:var(--label);text-align:center}
+h1{font-family:Marcellus,serif;font-weight:400;text-align:center;font-size:2.2rem;margin:.3em 0}
+.sub{text-align:center;font-size:1.08rem;max-width:620px;margin:0 auto}
+.meta{text-align:center;font-family:"Chakra Petch",sans-serif;font-size:.85rem;letter-spacing:.08em;color:var(--label);margin:18px 0 6px}
+.fine{text-align:center;font-size:.85rem;color:#6b5a43}
+.center{text-align:center}
+button.cta{display:inline-block;background:var(--bronze);color:#fff;border:none;font-family:"Chakra Petch",sans-serif;font-size:1rem;letter-spacing:.06em;padding:14px 30px;border-radius:4px;cursor:pointer;margin:22px auto}
+button.cta:hover{background:var(--bronze-deep)}
+.roles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 6px}
+.roles span{border:1.5px solid var(--bronze);border-radius:999px;padding:6px 14px;font-family:"Chakra Petch",sans-serif;font-size:.85rem;background:var(--paper)}
+.qcount{font-family:"Chakra Petch",sans-serif;font-size:.85rem;letter-spacing:.1em;color:var(--label);text-transform:uppercase}
+h2.q{font-family:Marcellus,serif;font-weight:400;font-size:1.5rem;margin:.4em 0 1em}
+.answers{display:grid;gap:12px}
+button.ans{text-align:left;background:var(--paper);border:1.5px solid var(--bronze);border-radius:6px;padding:14px 16px;font-family:"Source Serif 4",Georgia,serif;font-size:1.02rem;color:var(--ink);cursor:pointer}
+button.ans:hover{border-color:var(--bronze-deep);background:#fff}
+button.ans .letter{font-family:"Chakra Petch",sans-serif;color:var(--label);margin-right:10px}
+.backbtn{background:none;border:none;color:var(--bronze-deep);font-family:"Chakra Petch",sans-serif;cursor:pointer;margin-top:18px;font-size:.9rem}
+.result-role{font-family:Marcellus,serif;font-size:2.4rem;text-align:center;margin:.2em 0 0}
+.result-nick{text-align:center;font-family:"Chakra Petch",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
+.result-box{background:var(--paper);border:1.5px solid var(--bronze);border-radius:8px;padding:22px 24px;margin:24px 0}
+.result-box h3{font-family:"Chakra Petch",sans-serif;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--label);margin:14px 0 4px}
+.result-box h3:first-child{margin-top:0}
+.result-box p{margin:0}
+.tally{margin:22px 0}
+.tally .row{display:flex;align-items:center;gap:10px;margin:6px 0;font-family:"Chakra Petch",sans-serif;font-size:.9rem}
+.tally .name{width:110px}
+.tally .bar{flex:1;background:#eadfc6;border-radius:4px;height:14px;overflow:hidden}
+.tally .fill{background:var(--bronze);height:100%}
+.closing{text-align:center;font-family:Marcellus,serif;font-size:1.25rem;margin:28px 0 4px}
+.merch{text-align:center;font-size:.95rem;color:#6b5a43}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header class="site"><a href="index.html">SITCH Saga</a></header>
+<main>
+<section id="intro">
+<div class="kicker">The Sitch Saga &middot; The Shadows</div>
+<h1>Which Part of the Shadow Are You?</h1>
+<p class="sub">Five parts. One Shadow. The General who sees the whole map, the Captain in the fight, the Scout behind the lines, the Defender who holds, and the Teacher who trains them all. Answer as you would act &mdash; not as you wish you would.</p>
+<div class="roles"><span>Apostle / The General</span><span>Prophet / The Captain</span><span>Evangelist / The Scout</span><span>Pastor / The Defender</span><span>Teacher / Jack of All Trades</span></div>
+<p class="meta">10 questions / 2 minutes / No sign-up</p>
+<div class="center"><button class="cta" id="startBtn">Find Your Part &rarr;</button></div>
+<p class="fine">Your answers stay on this page. Nothing is saved or sent anywhere.</p>
+</section>
+<section id="quiz" class="hidden">
+<div class="qcount" id="qcount"></div>
+<h2 class="q" id="qtext"></h2>
+<div class="answers" id="answers"></div>
+<button class="backbtn" id="backBtn">&larr; Back</button>
+</section>
+<section id="result" class="hidden">
+<div class="kicker">Your part of the Shadow</div>
+<div class="result-role" id="rRole"></div>
+<div class="result-nick" id="rNick"></div>
+<div class="result-box">
+<h3>The Job</h3><p id="rJob"></p>
+<h3>The Strength</h3><p id="rStrength"></p>
+<h3 id="rWeakLabel">The Weakness</h3><p id="rWeak"></p>
+</div>
+<h3 style="font-family:'Chakra Petch',sans-serif;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--label)">How you answered</h3>
+<div class="tally" id="tally"></div>
+<p class="closing">Every Shadow has a part. This one is yours.</p>
+<p class="merch">Shirts and hats for each part are coming to the merch shop &mdash; so you can wear the part you were given.</p>
+<div class="center"><button class="cta" id="retakeBtn">Take it again</button></div>
+</section>
+</main>
+<script>
+var QUESTIONS=[
+{q:"When something big is about to happen, you usually\u2026",a:[["Pastor","stay calm \u2014 you\u2019re not moving either way."],["Apostle","saw it coming a long way off, and you already have a plan."],["Teacher","start figuring out how it works so you can explain it to everyone else."],["Prophet","get a feeling right before it hits \u2014 and you warn everyone."],["Evangelist","already slipped out to check it out yourself."]]},
+{q:"In a group, people count on you to\u2026",a:[["Evangelist","find out what\u2019s really going on."],["Teacher","make sure the new person isn\u2019t lost."],["Apostle","decide where everyone\u2019s going."],["Pastor","be there \u2014 same place, same person, every time."],["Prophet","say the hard thing out loud, even when nobody wants to hear it."]]},
+{q:"Your biggest strength, honestly?",a:[["Pastor","I don\u2019t break."],["Teacher","I pick up new skills fast."],["Prophet","I can tell when something\u2019s coming."],["Apostle","I see how all the pieces fit together."],["Evangelist","I work best on my own \u2014 and I get it done."]]},
+{q:"Pick a weekend.",a:[["Evangelist","A solo trip. No itinerary, no company."],["Apostle","Working on the thing nobody else has thought of yet."],["Pastor","Cooking for whoever shows up."],["Teacher","Learning something new \u2014 then teaching a friend."],["Prophet","Wherever the action is."]]},
+{q:"A place you love is on fire. You can only carry out one thing. What is it?",a:[["Teacher","The book where everything important is written down."],["Prophet","Everyone. You go back in until every person is out."],["Apostle","Whatever the group will need tomorrow, even if it\u2019s useless today."],["Pastor","Nothing. You hold the door so everybody else gets out first."],["Evangelist","You go back for the last room \u2014 the one nobody else checked."]]},
+{q:"What drains you most?",a:[["Evangelist","Meetings. Endless meetings about what to do next."],["Apostle","The little details \u2014 you lose them in the big picture."],["Teacher","Knowing a little about a lot, but never everything about one thing."],["Pastor","Being asked to change course every five minutes."],["Prophet","Seeing a hard outcome coming \u2014 and having to choose anyway."]]},
+{q:"New place, new people. First thing you do?",a:[["Pastor","Learn everybody\u2019s name before you learn anything else."],["Teacher","Ask the person who\u2019s been there longest what they wish they\u2019d known."],["Evangelist","Wander off and learn it your own way."],["Apostle","Figure out how the whole place runs."],["Prophet","Jump in \u2014 you\u2019ll learn it by living it."]]},
+{q:"Your phone is mostly full of\u2026",a:[["Prophet","Voice notes at 2 a.m. \u2014 when something hits you, you have to say it."],["Apostle","A calendar booked out for months."],["Pastor","People checking in \u2014 you\u2019re the one they call."],["Evangelist","Things you found that nobody else noticed."],["Teacher","Half-finished projects in five different hobbies."]]},
+{q:"In a crisis, you\u2019re the one who\u2026",a:[["Pastor","plants your feet so everyone else can steady themselves."],["Teacher","notices who\u2019s struggling and gets them up to speed."],["Apostle","takes the call nobody else wants to make \u2014 and lives with it."],["Evangelist","disappears \u2014 and comes back with answers."],["Prophet","acts on the warning \u2014 you\u2019re already moving while everyone else is still deciding."]]},
+{q:"When the story gets told later, you are\u2026",a:[["Teacher","the one who taught me."],["Evangelist","the ghost \u2014 here, then gone."],["Apostle","the one who sees everything."],["Pastor","the rock."],["Prophet","the one who was right \u2014 and wishes he wasn\u2019t."]]}
+];
+var RESULTS={
+"Apostle":{nick:"The General",job:"Sees the entire map and guides people to where they need to be. Sees problems inside his own ranks before they happen and adjusts accordingly.",strength:"The big picture \u2014 the full battle plan.",weakLabel:"The Weakness",weak:"Because he is big picture, he misses the little things happening inside each individual battle."},
+"Prophet":{nick:"The Captain",job:"In charge of smaller groups and smaller battles; the one who actually accomplishes the Apostle\u2019s goal. Makes the calls right after the general.",strength:"Fights in the front lines with everyone, and can see slightly into the future \u2014 sees the battle before it happens and adjusts.",weakLabel:"The Weakness \u2014 the Hard Part",weak:"Sometimes he sees the negative outcome too, and must decide: continue, knowing the sacrifice will propel a greater victory further on \u2014 or retreat and risk the ramifications of retreating."},
+"Evangelist":{nick:"The Scout",job:"Scouts and assassins. Goes out alone, scouts an area, brings the information back; if an assassination is needed, he is the one behind the lines. Like paratroopers \u2014 dropped in with no captain directing them; they just get the job done. Spies, scouts, in charge of getting information.",strength:"Works better alone; operates behind enemy lines by himself.",weakLabel:"The Weakness",weak:"Put him with someone and he doesn\u2019t connect 100% with everyone else. The isolation is how he\u2019s built."},
+"Pastor":{nick:"The Defender",job:"Holds when no one else can hold. One really well-trained Pastor could hold off ten thousand regular people \u2014 could hunker down and take out ten Ghosts before they reached him.",strength:"Solid. Hunkers down no matter what comes; you can always find a Pastor right where you left him.",weakLabel:"The Weakness",weak:"When the line needs to push forward, he doesn\u2019t know how \u2014 he is trained for defense, not offense. He depends on the Prophet/Apostle to move the line forward; then he moves up and hunkers down at the next spot."},
+"Teacher":{nick:"Jack of All Trades",job:"Trains everyone. Knows the basics of every fighting style \u2014 enough to teach them and to spot problems before they happen (e.g., sees a line thinning out mid-battle and tells the Prophet or whoever is in the fight).",strength:"Sees the weak spot early and connects the others; speaks a little of every role\u2019s language.",weakLabel:"The Weakness",weak:"Does not have the fullness of any role \u2014 not the advanced portions of an Apostle, Prophet, Evangelist, or Pastor. Basics of all, mastery of none."}
+};
+var ORDER=["Apostle","Prophet","Evangelist","Pastor","Teacher"];
+var current=0,answers=[],shuffled=[];
+function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function start(){answers=[];shuffled=QUESTIONS.map(function(q){return shuffle(q.a);});current=0;document.getElementById("intro").classList.add("hidden");document.getElementById("result").classList.add("hidden");document.getElementById("quiz").classList.remove("hidden");render();}
+function render(){var q=QUESTIONS[current];document.getElementById("qcount").textContent="Question "+(current+1)+" of 10";document.getElementById("qtext").textContent=q.q;var box=document.getElementById("answers");box.innerHTML="";var letters=["A","B","C","D","E"];shuffled[current].forEach(function(pair,idx){var b=document.createElement("button");b.className="ans";b.innerHTML="<span class='letter'>"+letters[idx]+"</span>"+pair[1];b.onclick=function(){answers[current]=pair[0];setTimeout(function(){current++;if(current<QUESTIONS.length){render();}else{showResult();}},220);};box.appendChild(b);});document.getElementById("backBtn").style.visibility=current===0?"hidden":"visible";}
+function showResult(){document.getElementById("quiz").classList.add("hidden");var tally={"Apostle":0,"Prophet":0,"Evangelist":0,"Pastor":0,"Teacher":0};answers.forEach(function(r){tally[r]++;});var max=0;ORDER.forEach(function(r){if(tally[r]>max)max=tally[r];});var tied=ORDER.filter(function(r){return tally[r]===max;});var winner;if(tied.length===1){winner=tied[0];}else if(tied.indexOf(answers[5])>=0){winner=answers[5];}else{winner=tied[0];}var R=RESULTS[winner];document.getElementById("rRole").textContent=winner;document.getElementById("rNick").textContent=R.nick;document.getElementById("rJob").textContent=R.job;document.getElementById("rStrength").textContent=R.strength;document.getElementById("rWeakLabel").textContent=R.weakLabel;document.getElementById("rWeak").textContent=R.weak;var t=document.getElementById("tally");t.innerHTML="";ORDER.forEach(function(r){var pct=tally[r]/10*100;var row=document.createElement("div");row.className="row";row.innerHTML="<span class='name'>"+r+"</span><span class='bar'><span class='fill' style='display:block;width:"+pct+"%'></span></span><span>"+tally[r]+"</span>";t.appendChild(row);});document.getElementById("result").classList.remove("hidden");}
+document.getElementById("startBtn").onclick=start;
+document.getElementById("retakeBtn").onclick=start;
+document.getElementById("backBtn").onclick=function(){if(current>0){current--;render();}};
+</script>
+</body>
+  </html>
