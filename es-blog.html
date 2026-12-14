@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Blog | I.R. Vasquez</title>
+<meta name="description" content="Blog de I.R. Vasquez — la Saga Sitch.">
+<meta property="og:title" content="Blog | I.R. Vasquez">
+<meta property="og:description" content="Blog de I.R. Vasquez — la Saga Sitch.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://irvasquez.com/es/blog">
+<link rel="canonical" href="https://irvasquez.com/es/blog">
+<link href="/images/favicon.png" rel="shortcut icon" type="image/x-icon">
+<link href="/images/webclip.png" rel="apple-touch-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Chakra+Petch:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --lumite:#f6ecd6; --obsidian:#0d0c0b; --ink:#efe6d2; --ink-dim:#ece2cc;
+  --bronze:#c99a55; --rule:rgba(201,154,85,.35); --label:#f3cf8f;
+  --display:"Marcellus","Trajan Pro","Palatino Linotype",Georgia,serif;
+  --body:"Source Serif 4","Iowan Old Style",Georgia,serif;
+  --tag:"Chakra Petch","Bahnschrift","Arial Narrow",system-ui,sans-serif;
+}
+body{margin:0;background:var(--lumite);color:#2b2110;font-family:var(--body);font-size:1.06rem;line-height:1.65;padding:0 16px 4rem}
+.wrap{max-width:46rem;margin:0 auto;display:flex;flex-direction:column;gap:clamp(1.5rem,4vw,2.5rem)}
+a{color:#a8841a}
+.lang-toggle{text-align:right;font-family:var(--tag);font-size:.8rem;font-weight:600;letter-spacing:.18em;padding:.7rem .2rem .2rem;max-width:46rem;margin:0 auto}
+.lang-toggle a{color:#8a6532;text-decoration:none}
+.lang-toggle a:hover{text-decoration:underline}
+.lang-toggle .lt-on{color:#2b2110;text-decoration:underline}
+.lang-toggle .lt-sep{margin:0 .35rem;color:#8a6532}
+.menu{text-align:center;font-family:var(--tag);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;padding:.4rem 0 .2rem}
+.menu a{color:#a8841a;text-decoration:none;margin:0 .35rem;white-space:nowrap}
+.menu a:hover{text-decoration:underline}
+.banner{background:var(--obsidian);color:var(--ink);text-align:center;font-family:var(--tag);font-size:.9rem;letter-spacing:.18em;text-transform:uppercase;padding:.7rem 1rem}
+.head{text-align:center;background:#fdf6e0;border:1px solid #e3d5ae;padding:clamp(1.8rem,4vw,3rem)}
+.eyebrow{font-family:var(--tag);text-transform:uppercase;letter-spacing:.22em;font-size:.8rem;color:#a8841a;font-weight:600}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:.4rem 0}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.4rem,3.4vw,1.9rem);line-height:1.25}
+.cover{display:block;margin:0 auto;max-width:22rem;width:100%;border:1px solid #e3d5ae}
+.soon-row{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
+.btn{font-family:var(--tag);text-transform:uppercase;letter-spacing:.16em;font-size:.85rem;font-weight:600;padding:.9rem 1.4rem;border:1px solid var(--bronze);color:var(--obsidian);background:var(--bronze);text-decoration:none;display:inline-flex;align-items:center;gap:.6rem}
+.btn.ghost{background:transparent;color:#2e2a21}
+.card{background:#fdf6e0;border:1px solid #e3d5ae;padding:clamp(1.4rem,3.5vw,2.4rem)}
+.card p{margin:0 0 1rem}
+.card p:last-child{margin-bottom:0}
+.lede{font-family:var(--display);font-size:1.25rem;line-height:1.45}
+.press{text-align:center;font-family:var(--tag);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:#8a6532}
+blockquote{margin:0 0 1rem;font-family:var(--display);font-size:1.15rem;line-height:1.45;border-left:2px solid var(--bronze);padding-left:1rem}
+blockquote footer{font-family:var(--body);font-size:.95rem;color:#6f6040}
+footer.site{text-align:center;font-family:var(--tag);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:#8a6532;padding-top:1rem}
+
+body{background:#0d0c0b;color:#efe6d2}
+.lang-toggle a{color:#c99a55}.lang-toggle .lt-on{color:#f6ecd6}.lang-toggle .lt-sep{color:#c99a55}
+.menu a{color:#f3cf8f}
+.head{background:#141210;border-color:rgba(201,154,85,.45);color:#efe6d2}
+.eyebrow{color:#f3cf8f}
+.post{background:#141210;border:1px solid rgba(201,154,85,.45);padding:clamp(1.4rem,3.5vw,2.4rem)}
+.post p{margin:0 0 1rem}.post p:last-child{margin-bottom:0}
+.date{font-family:var(--tag);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:#f3cf8f}
+a{color:#f3cf8f}
+footer.site{color:#c99a55}
+</style>
+</head>
+<body>
+<div class="lang-toggle" role="navigation" aria-label="Idioma / Language"><a href="/blog" hreflang="en" lang="en">EN</a><span class="lt-sep">|</span><span class="lt-on" aria-current="true">ES</span></div>
+<div class="wrap">
+<nav class="menu"><a href="/es/">Inicio</a> · <a href="/es/gits">Los Libros</a> · <a href="/es/letters">Cartas</a> · <a href="/es/team">Equipo</a> · <a href="/es/blog">Blog</a></nav>
+
+<header class="head">
+  <span class="eyebrow">Blog</span>
+  <h1>Blog</h1>
+</header>
+<article class="post">
+  <h2>Destacado en Awesome Book Promotion</h2>
+  <p class="date">12 de diciembre de 2026</p>
+  <p>Mi entrevista de autor ya está en vivo en Awesome Book Promotion — fe, fracaso y cómo encontrar el camino de regreso.</p>
+  <p><a href="https://awesomebookpromotion.com/featured-author-i-r-vasquez/">Lee la entrevista aquí</a></p>
+</article>
+<article class="post">
+  <span class="eyebrow">Blog</span>
+  <h2>Sin picante. Sin lenguaje fuerte. Pero la guerra es real — y la gracia también.</h2>
+  <p class="date">Diciembre de 2026</p>
+  <p>La gente me pregunta por qué lo escribo así.</p>
+  <p>¿Por qué escribir una historia de guerra —soldados, batallas, una resistencia subterránea que lucha por lo que queda de su país— y dejar fuera el picante y el lenguaje fuerte? ¿Por qué no escribirla simplemente como se escribe la mayoría de la ficción bélica?</p>
+  <p>Porque no creo que una historia tenga que ser explícita para ser honesta.</p>
+  <p>En <em>Sitch: El Fantasma en la Sombra</em>, la guerra es real. Mitch pierde gente. Toma decisiones que lo persiguen. Fracasa —no en cosas pequeñas, sino de esas maneras que cambian a una persona y la dejan preguntándose si hay algún camino de regreso. No suavicé nada de eso, porque los lectores para quienes escribo han vivido algo brutal ellos mismos. Ellos saben cuándo una historia les miente sobre el dolor.</p>
+  <p>Lo que dejé fuera no es la verdad. Es el ruido.</p>
+  <p>Una página limpia no significa una historia segura. Significa que el peso de la historia lo carga lo que de verdad importa: la lealtad, la pérdida, el valor, y lo que hace un hombre después de haber caído más lejos de lo que creía poder.</p>
+  <p>Y luego está la gracia.</p>
+  <p>La gracia no es la parte suave de este libro. La gracia es la parte más dura. Es fácil escribir un héroe que gana. Es más difícil escribir un héroe que fracasa y aun así se levanta —no porque sea lo bastante fuerte, sino porque la misericordia lo encontró cuando él no lo era. Esa es la historia que llevé en la cabeza durante años, contándola en voz alta a quien se quedara quieto, hasta que mi esposa por fin me dijo que la escribiera —y siguió diciéndomelo hasta que lo hice.</p>
+  <p>Eso es lo que hago ahora, un libro a la vez. De día trabajo en informática y pastoreo aquí en Miami. El resto del tiempo soy papá, construyendo esta saga —tres libros hasta ahora, con más en camino.</p>
+  <p>Si tienes 14 años o más y has pasado por algo que intentó acabar contigo, este libro fue escrito pensando en ti. No para sermonearte. No para limpiar lo que has vivido. Solo para poner frente a ti a un héroe que también ha estado en la oscuridad —y mostrarte que sigue de pie.</p>
+  <p><strong>El Libro Uno, <em>Sitch: El Fantasma en la Sombra</em>, regresa en una nueva edición el martes 26 de enero de 2027.</strong></p>
+  <p>La guerra es real. La gracia también.</p>
+  <p>— I.R. Vasquez</p>
+</article>
+
+<footer class="site">© I.R. Vasquez · La Saga Sitch</footer>
+</div>
+</body>
+</html>
