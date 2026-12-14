@@ -22,6 +22,272 @@
   <link href="images/webclip.png" rel="apple-touch-icon">
 <link rel="canonical" href="https://irvasquez.com/gits"><meta property="og:image" content="https://irvasquez.com/images/mock-00981-1.png"></head>
 <body class="body">
+<!-- Sitch Saga — Book One Relaunch Countdown Drop-In Block
+     Paste as-is into irvasquez.com homepage (index.html) and Book 1 page (gits.html).
+     Self-contained HTML/CSS/JS. No external libraries.
+     snippet-sha256: c02a6d66148c00593bbe74a38226a168bb5e7e2d0cf587b2aadd81b549d0b97a -->
+<style>
+.hl-cd {
+  --hl-cd-lumite: #f6ecd6;
+  --hl-cd-bronze: #c99a55;
+  --hl-cd-dh: clamp(1.85rem, 8.6vw, 3.45rem);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  box-sizing: border-box;
+  container-type: inline-size;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: clamp(1.6rem, 5vw, 2.8rem) clamp(.75rem, 3.5vw, 2.4rem) clamp(1.8rem, 5vw, 2.6rem);
+  text-align: center;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(201, 154, 85, .22), rgba(201, 154, 85, 0) 60%),
+    linear-gradient(180deg, #141210 0%, #0d0c0b 55%, #0a0908 100%);
+  border: 1px solid rgba(201, 154, 85, .45);
+  border-radius: 10px;
+  box-shadow: 0 0 42px rgba(201, 154, 85, .16), 0 18px 50px rgba(0, 0, 0, .55), inset 0 0 24px rgba(0, 0, 0, .45);
+  color: var(--hl-cd-lumite);
+  font-family: "Source Serif 4", Georgia, serif;
+}
+.hl-cd *, .hl-cd *::before, .hl-cd *::after {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  box-sizing: border-box;
+}
+.hl-cd-head {
+  font-family: "Marcellus", serif;
+  font-weight: 400;
+  font-size: clamp(.95rem, 2.6vw, 1.2rem);
+  letter-spacing: .42em;
+  padding-left: .42em;
+  text-transform: uppercase;
+  color: var(--hl-cd-lumite);
+  margin: 0 0 clamp(1.1rem, 3.5vw, 1.5rem);
+}
+.hl-cd-clock {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  gap: clamp(.3rem, 1vw, .9rem);
+  margin-bottom: clamp(1.2rem, 3vw, 1.6rem);
+}
+.hl-cd-unit {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .55rem;
+}
+.hl-cd-digits {
+  display: flex;
+  gap: .09em;
+  font-size: var(--hl-cd-dh);
+}
+.hl-cd-window {
+  position: relative;
+  width: .92em;
+  height: 1.14em;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: rgba(246, 236, 214, .05);
+  box-shadow: inset 0 0 0 1px rgba(201, 154, 85, .18);
+}
+.hl-cd-digit {
+  display: block;
+  font-size: .88em;
+  position: relative;
+  left: .03em;
+  line-height: 1;
+  text-align: center;
+  font-family: "Chakra Petch", monospace;
+  font-weight: 600;
+  color: var(--hl-cd-lumite);
+  text-shadow: 0 0 10px rgba(201, 154, 85, .35);
+}
+.hl-cd-colon {
+  flex: 0 0 auto;
+  height: 1.14em;
+  font-size: var(--hl-cd-dh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .3em;
+  animation: hl-cd-pulse 1s ease-in-out infinite;
+}
+.hl-cd-dot {
+  display: block;
+  width: .15em;
+  height: .15em;
+  border-radius: 50%;
+  background: var(--hl-cd-bronze);
+  box-shadow: 0 0 8px rgba(201, 154, 85, .55);
+}
+@keyframes hl-cd-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .2; }
+}
+.hl-cd-label {
+  white-space: nowrap;
+  font-family: "Chakra Petch", monospace;
+  font-size: clamp(.5rem, 2vw, .68rem);
+  letter-spacing: .1em;
+  padding-left: .1em;
+  text-transform: uppercase;
+  color: var(--hl-cd-bronze);
+}
+.hl-cd-sub {
+  margin: 0;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1rem, 3vw, 1.15rem);
+  color: #d8cbae;
+}
+.hl-cd-title {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--hl-cd-lumite);
+}
+/* Container-relative sizing: the clock scales to the CARD's own width, so it
+   fits inside the card at any viewport, in any WebView. Declared last so it
+   wins the cascade over the viewport-based fallbacks above. */
+@supports (width: 1cqw) {
+  .hl-cd {
+    --hl-cd-dh: clamp(1.5rem, 9.75cqw, 3.45rem);
+  }
+  .hl-cd-clock {
+    gap: clamp(.2rem, 1.4cqw, .9rem);
+  }
+  .hl-cd-label {
+    font-size: clamp(.4rem, 2.45cqw, .68rem);
+  }
+}
+@media (max-width: 480px) {
+  .hl-cd {
+    padding: 1.4rem .8rem 1.3rem;
+  }
+  /* Mobile only: shrink the digit inside its window. The box keeps
+     round 4's size; the number gets real air on all four sides. */
+  .hl-cd-digit {
+    font-size: .64em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hl-cd-colon { animation: none; }
+}
+</style>
+
+<section class="hl-cd" aria-label="Countdown to the return of Book One">
+  <h2 class="hl-cd-head">Book One Returns</h2>
+  <div class="hl-cd-clock" role="timer" aria-label="Time remaining until January 26, 2027">
+    <div class="hl-cd-unit" data-hl-cd-unit="days">
+      <div class="hl-cd-digits">
+        <div class="hl-cd-window"></div>
+        <div class="hl-cd-window"></div>
+      </div>
+      <div class="hl-cd-label">Days</div>
+    </div>
+    <div class="hl-cd-colon" aria-hidden="true"><span class="hl-cd-dot"></span><span class="hl-cd-dot"></span></div>
+    <div class="hl-cd-unit" data-hl-cd-unit="hours">
+      <div class="hl-cd-digits">
+        <div class="hl-cd-window"></div>
+        <div class="hl-cd-window"></div>
+      </div>
+      <div class="hl-cd-label">Hours</div>
+    </div>
+    <div class="hl-cd-colon" aria-hidden="true"><span class="hl-cd-dot"></span><span class="hl-cd-dot"></span></div>
+    <div class="hl-cd-unit" data-hl-cd-unit="minutes">
+      <div class="hl-cd-digits">
+        <div class="hl-cd-window"></div>
+        <div class="hl-cd-window"></div>
+      </div>
+      <div class="hl-cd-label">Minutes</div>
+    </div>
+    <div class="hl-cd-colon" aria-hidden="true"><span class="hl-cd-dot"></span><span class="hl-cd-dot"></span></div>
+    <div class="hl-cd-unit" data-hl-cd-unit="seconds">
+      <div class="hl-cd-digits">
+        <div class="hl-cd-window"></div>
+        <div class="hl-cd-window"></div>
+      </div>
+      <div class="hl-cd-label">Seconds</div>
+    </div>
+  </div>
+  <p class="hl-cd-sub"><span class="hl-cd-title">Sitch: Ghost in the Shadow</span> · January 26, 2027</p>
+</section>
+
+<script>
+(function hlCountdownInit() {
+  var TARGET = Date.UTC(2027, 0, 26, 5, 0, 0); // Jan 26, 2027, 12:00 AM America/New_York
+  var reduceMotion = false;
+  try {
+    reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch (e) { /* keep false */ }
+  var roots = document.querySelectorAll(".hl-cd");
+  for (var r = 0; r < roots.length; r++) {
+    (function (root) {
+      if (root.getAttribute("data-hl-cd-ready")) return;
+      root.setAttribute("data-hl-cd-ready", "1");
+      var units = {};
+      var unitEls = root.querySelectorAll("[data-hl-cd-unit]");
+      for (var i = 0; i < unitEls.length; i++) {
+        var el = unitEls[i];
+        var digits = [];
+        var windows = el.querySelectorAll(".hl-cd-window");
+        for (var w = 0; w < windows.length; w++) {
+          var span = document.createElement("span");
+          span.className = "hl-cd-digit";
+          span.textContent = "0";
+          span._v = "0";
+          windows[w].appendChild(span);
+          digits.push(span);
+        }
+        units[el.getAttribute("data-hl-cd-unit")] = digits;
+      }
+      function setDigit(span, ch) {
+        if (span._v === ch) return;
+        span._v = ch;
+        span.textContent = ch;
+        if (!reduceMotion && span.animate) {
+          try {
+            var running = span.getAnimations ? span.getAnimations() : [];
+            for (var a = 0; a < running.length; a++) running[a].cancel();
+            span.animate(
+              [
+                { transform: "translateY(.45em)", opacity: "0" },
+                { transform: "translateY(0)", opacity: "1" }
+              ],
+              { duration: 320, easing: "cubic-bezier(.2, .7, .3, 1)" }
+            );
+          } catch (e) { /* animation is decoration only */ }
+        }
+      }
+      function setUnit(name, value) {
+        var digits = units[name];
+        if (!digits) return;
+        var v = Math.max(0, Math.min(99, value));
+        setDigit(digits[0], String(Math.floor(v / 10)));
+        setDigit(digits[1], String(v % 10));
+      }
+      function tick() {
+        var diff = TARGET - Date.now();
+        if (diff < 0) diff = 0;
+        var total = Math.floor(diff / 1000);
+        setUnit("days", Math.floor(total / 86400));
+        setUnit("hours", Math.floor((total % 86400) / 3600));
+        setUnit("minutes", Math.floor((total % 3600) / 60));
+        setUnit("seconds", total % 60);
+      }
+      tick();
+      setInterval(tick, 200);
+    })(roots[r]);
+  }
+})();
+</script>
+<!-- END COUNTDOWN BLOCK -->
 <div style="text-align:center;padding:.7rem 1rem;background:#0d0c0b;color:#e9e6e1;font-family:Oswald,sans-serif;font-size:.9rem;letter-spacing:.18em;text-transform:uppercase">Book One returns in January 2027 — in a new edition</div>
   <div class="nav">
     <div class="container w-container">
