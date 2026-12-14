@@ -61,6 +61,19 @@ footer{text-align:center;font-family:var(--tag);font-size:.75rem;letter-spacing:
 <link rel="canonical" href="https://irvasquez.com/blog">
 </head>
 <body>
+<style>
+.lang-toggle{position:relative;z-index:6;text-align:right;font-family:"Chakra Petch","Bahnschrift","Arial Narrow",system-ui,sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.18em;padding:.7rem .2rem .2rem}
+.lang-toggle a{color:#8a6532;text-decoration:none}
+.lang-toggle a:hover{text-decoration:underline}
+.lang-toggle .lt-on{color:#2b2110;font-weight:700;text-decoration:underline}
+.lang-toggle .lt-sep{margin:0 .35rem;color:#8a6532}
+.lang-toggle.on-dark a{color:#c99a55}
+.lang-toggle.on-dark .lt-on{color:#f6ecd6}
+.lang-toggle.on-dark .lt-sep{color:#c99a55}
+</style>
+<div class="lang-toggle" role="navigation" aria-label="Language / Idioma">
+  <span class="lt-on" aria-current="true">EN</span><span class="lt-sep">|</span><a href="/es/blog" hreflang="es" lang="es">ES</a>
+</div>
 <div class="wrap">
   <div class="menu"><a href="/">Home</a> · <a href="/#books">The Books</a> · <a href="/fb">Free Stories</a> · <a href="/songs">Songs</a> · <a href="/letters">Letters</a> · <a href="/team">Team</a> · <a href="/blog" class="current">Blog</a></div>
 
